@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --color-ink-950: #0b0b0d;
+  --color-ink-900: #121215;
+  --color-ink-850: #18181b;
+  --color-ink-800: #1e1e22;
+  --color-ink-750: #222227;
+  --color-ink-700: #26262c;
+  --color-ink-600: #3d3d43;
+  --color-ink-500: #68686f;
+  --color-ink-400: #96969f;
+  --color-ink-300: #b8b8bf;
+  --color-ink-200: #d8d8de;
+  --color-ink-100: #ededf0;
+
+  --color-accent-50: #fff1f3;
+  --color-accent-100: #ffe0e5;
+  --color-accent-200: #ffc6cf;
+  --color-accent-300: #ff9cad;
+  --color-accent-400: #ff6680;
+  --color-accent-500: #f4365a;
+  --color-accent-600: #dc1f45;
+  --color-accent-700: #b8173a;
+  --color-accent-800: #981737;
+  --color-accent-900: #801834;
+  --color-accent-950: #470818;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink-950);
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent-500) 32%, transparent);
+    color: var(--color-ink-100);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent-600);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-ink-700/80 bg-ink-900/95 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset,0_10px_28px_-14px_rgba(0,0,0,0.65)];
+  }
+  .auto-color-nav {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(118deg, color-mix(in oklab, var(--color-accent-950) 45%, var(--color-ink-900)), var(--color-ink-900)) padding-box,
+      linear-gradient(118deg, var(--color-accent-600), var(--color-accent-950)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 16px -6px color-mix(in oklab, var(--color-accent-500) 20%, transparent);
+    color: var(--color-ink-100);
+  }
+  .auto-color-nav > svg {
+    color: var(--color-accent-300);
+    filter: drop-shadow(0 0 5px color-mix(in oklab, var(--color-accent-400) 50%, transparent));
+  }
+  .auto-color-nav:is(:hover, [aria-current="page"]) {
+    background:
+      linear-gradient(118deg, var(--color-accent-950), var(--color-ink-850)) padding-box,
+      linear-gradient(118deg, var(--color-accent-400), var(--color-accent-700)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 20px -6px color-mix(in oklab, var(--color-accent-500) 34%, transparent);
+  }
+  .featured-method {
+    border: 1px solid color-mix(in oklab, var(--color-accent-400) 42%, transparent);
+    background:
+      radial-gradient(ellipse at 0% 0%, color-mix(in oklab, var(--color-accent-500) 16%, transparent), transparent 62%),
+      radial-gradient(ellipse at 100% 100%, color-mix(in oklab, var(--color-accent-700) 16%, transparent), transparent 66%),
+      linear-gradient(120deg, var(--color-ink-900), var(--color-ink-950));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -10px color-mix(in oklab, var(--color-accent-600) 25%, transparent);
+  }
+  .featured-method:hover {
+    border-color: color-mix(in oklab, var(--color-accent-300) 65%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px -10px color-mix(in oklab, var(--color-accent-500) 32%, transparent);
+  }
+  .featured-method[aria-checked="true"] {
+    border-color: var(--color-accent-300);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent-500) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px -10px color-mix(in oklab, var(--color-accent-500) 35%, transparent);
+  }
+  .kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400;
+  }
+  .label {
+    @apply text-xs font-medium text-ink-300;
+  }
+  .hint {
+    @apply text-xs leading-relaxed text-ink-400;
+  }
+  .input {
+    @apply min-h-9 w-full rounded-lg border border-ink-700 bg-ink-850 px-3 py-1.5 text-sm text-ink-100 placeholder:text-ink-500 hover:border-ink-600 focus:border-accent-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  textarea.input {
+    @apply min-h-[4.5rem] py-2;
+  }
+  .btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium select-none disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-accent-600 text-white shadow-[0_1px_0_0_rgba(255,255,255,0.28)_inset];
+  }
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-accent-500) 20%, var(--color-accent-600));
+  }
+  .btn-primary:active {
+    background-color: var(--color-accent-600);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+  .btn-secondary {
+    @apply border border-ink-600/90 bg-ink-800 text-ink-100 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset] hover:border-ink-500 hover:bg-ink-750 active:bg-ink-800;
+  }
+  input[type="file"]:not(.hidden)::file-selector-button {
+    @apply me-2 cursor-pointer rounded-md border border-ink-600/90 bg-ink-800 px-3 py-1 text-xs font-medium text-ink-100 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset];
+  }
+  input[type="file"]:not(.hidden):enabled::file-selector-button:hover {
+    @apply border-ink-500 bg-ink-750;
+  }
+  input[type="file"]:not(.hidden):disabled::file-selector-button {
+    @apply cursor-not-allowed text-ink-400;
+  }
+  input[type="file"]:not(.hidden):focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+  details > summary {
+    @apply relative cursor-pointer rounded-md ps-4 hover:text-ink-100;
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details > summary::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2px;
+    top: 0.5lh;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    translate: 0 -50%;
+    rotate: -45deg;
+  }
+  details[open] > summary::before {
+    rotate: 45deg;
+  }
+  details > summary:focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+  .btn-ghost {
+    @apply text-ink-300 hover:bg-ink-800/80 hover:text-ink-100 active:bg-ink-750;
+  }
+  .btn-danger {
+    @apply border border-red-500/35 bg-red-500/12 text-red-200 hover:border-red-400/50 hover:bg-red-500/20 active:bg-red-500/25;
+  }
+  .error-message:not(:has(> svg, > div > svg))::before {
+    content: "\2297" / "";
+    flex: none;
+    color: var(--color-red-400);
+    font-weight: 700;
+  }
+  .error-message:not(.flex, .inline-flex)::before {
+    margin-inline-end: 0.375em;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+}
+
+@layer utilities {
+  .grade-readouts .mono {
+    @apply rounded-md bg-ink-850 text-ink-200;
+  }
+  .grade-readouts input.mono:focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input,
+  input[type="file"]:not(.hidden)::file-selector-button,
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger,
+  .auto-color-nav,
+  .featured-method {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  details > summary::before {
+    transition: rotate 150ms ease;
+  }
+  .animate-soft-pulse {
+    animation: fl-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+@media (width >= 64rem) {
+  .grading-workspace {
+    display: grid;
+    grid-template-columns: min(var(--media-width), 27%) auto minmax(0, 1fr) auto min(var(--inspector-width), 37%);
+    grid-template-rows: minmax(16rem, 1fr) auto min(var(--bottom-height), 43%);
+  }
+}
+
+.grade-range {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.grade-range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.grade-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  background: var(--color-accent-500);
+  border: 2px solid var(--color-ink-950);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.grade-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--color-accent-500);
+  border: 2px solid var(--color-ink-950);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.grade-range:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.phone-notch::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 34%;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+  z-index: 2;
+}
+
+@keyframes fl-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.grid-glow {
+  background-image:
+    radial-gradient(56rem 26rem at 8% -10%, color-mix(in oklab, var(--color-accent-600) 14%, transparent), transparent 62%),
+    radial-gradient(38rem 22rem at 96% 0%, color-mix(in oklab, var(--color-accent-500) 7%, transparent), transparent 62%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+@media (forced-colors: active) {
+  .panel,
+  .btn-primary,
+  .btn-secondary,
+  input[type="file"]:not(.hidden)::file-selector-button,
+  .btn-danger,
+  .featured-method {
+    border: 1px solid ButtonText;
+  }
+  .auto-color-nav {
+    border: 1px solid LinkText;
+  }
+  .grade-range {
+    appearance: auto;
+  }
+}
